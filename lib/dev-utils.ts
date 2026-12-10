@@ -1,12 +1,7 @@
 import { Icon } from "@/interfaces";
 
-/**
- * Utility function to limit icons per category in development mode
- * @param icons - Array of all icons
- * @param limit - Number of icons to show per category (default: 10)
- * @returns Limited array of icons if in development mode, otherwise original array
- */
-const limitIconsInDev = (icons: Icon[], limit: number = 10): Icon[] => {
+/** Keep the first `limit` icons of each category, to speed up local development. */
+const limitIconsInDev = (icons: Icon[], limit = 10): Icon[] => {
   const iconsByCategory = icons.reduce<Record<string, Icon[]>>((acc, icon) => {
     const category = icon.category.toLowerCase();
     (acc[category] ??= []).push(icon);
@@ -24,11 +19,6 @@ const limitIconsInDev = (icons: Icon[], limit: number = 10): Icon[] => {
   return limitedIcons;
 };
 
-/**
- * Check if currently in development mode
- * @returns boolean indicating if in development mode
- */
-const isDevelopmentMode = (): boolean => {
-  return process.env.NODE_ENV === "development";
-};
+const isDevelopmentMode = (): boolean => process.env.NODE_ENV === "development";
+
 export { isDevelopmentMode, limitIconsInDev };

@@ -1,3 +1,5 @@
+import type { IconSvgElement } from "@hugeicons/react";
+
 export interface Icon {
   name: string;
   category: string;
@@ -7,4 +9,5 @@ export interface Icon {
 
 export interface Category {
   name: string;
+  icon: IconSvgElement;
 }

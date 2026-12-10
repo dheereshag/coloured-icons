@@ -7,6 +7,7 @@
   ---break---
 */
 @custom-variant dark (&:is(.dark *));
+@custom-variant reduce-transparency (@media (prefers-reduced-transparency: reduce));
 
 @import "./ci.css" layer(utilities);
 
@@ -85,6 +86,7 @@
   --popover: hsl(0 0% 100%);
   --popover-foreground: hsl(0 0% 3.9%);
   --primary: hsl(262 83% 58%);
+  --gradient-end: var(--color-blue-500);
   --primary-foreground: hsl(0 0% 98%);
   --secondary: hsl(262 30% 96%);
   --secondary-foreground: hsl(262 30% 30%);
@@ -148,6 +150,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-gradient-end: var(--gradient-end);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);

@@ -1,46 +1,60 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { SearchContext } from "@/context/SearchContextProvider";
-import { useContext, useRef } from "react";
-import { Search, X } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { Kbd } from "@/components/ui/kbd";
 import useSearchShortcuts from "@/hooks/useSearchShortcuts";
+import { consumeSearchFocusRequest, focusSearch, SEARCH_INPUT_ID } from "@/lib/focus-search";
 
-export function SearchBox() {
+interface SearchBoxProps {
+  value: string;
+  onValueChange: (value: string) => void;
+}
+
+export function SearchBox({ value, onValueChange }: SearchBoxProps) {
   const ref = useRef<HTMLInputElement>(null);
+  useSearchShortcuts(ref);
 
-  const { search, setSearch, focusTrigger } = useContext(SearchContext);
-  useSearchShortcuts(ref, focusTrigger);
+  useEffect(() => {
+    if (consumeSearchFocusRequest()) focusSearch();
+  }, []);
 
-  const handleClearSearch = () => {
-    setSearch("");
+  const handleClear = () => {
+    onValueChange("");
     ref.current?.focus();
   };
 
   return (
-    <div className="relative animate-in fade-in slide-in-from-bottom-1">
-      <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-      <Input
-        placeholder="Search icons…"
-        type="search"
-        className="pl-8 h-10 focus-visible:ring-purple-600 focus-visible:border-transparent transition-shadow"
+    <InputGroup className="h-10">
+      <InputGroupInput
         ref={ref}
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
+        id={SEARCH_INPUT_ID}
+        type="search"
+        placeholder="Search icons…"
         aria-label="Search icons"
+        value={value}
+        onChange={(e) => onValueChange(e.target.value)}
+        className="[&::-webkit-search-cancel-button]:appearance-none"
       />
-      {search && (
-        <Button
-          variant="ghost"
-          size="icon"
-          className="absolute right-0 top-1/2 h-8 w-8 -translate-y-1/2 hover:bg-transparent transition-transform hover:scale-110 active:scale-95"
-          onClick={handleClearSearch}
-          aria-label="Clear search"
-        >
-          <X className="h-4 w-4" />
-        </Button>
-      )}
-    </div>
+      <InputGroupAddon>
+        <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />
+      </InputGroupAddon>
+      <InputGroupAddon align="inline-end">
+        {value ? (
+          <InputGroupButton size="icon-xs" aria-label="Clear search" onClick={handleClear}>
+            <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
+          </InputGroupButton>
+        ) : (
+          <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
+        )}
+      </InputGroupAddon>
+    </InputGroup>
   );
 }

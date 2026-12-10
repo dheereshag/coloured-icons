@@ -147,8 +147,11 @@ Rendering thousands of SVGs in a local development environment causes massive Ho
 
 ### 3. Next.js & React 19 Compiler
 
-- **React Compiler**: Enabled via `reactCompiler: true` in `next.config.js`. It parses the AST to compile-in automatic memoization, eliminating the overhead of manual `useMemo` or `useCallback` for most components.
-- **Debounced Filtering**: In `hooks/useFilteredIcons.ts`, we implement a **200ms debounce** on search input state to prevent layout thrashing and expensive re-filtering operations on every keystroke.
+- **React Compiler**: Enabled via `reactCompiler: true` in `next.config.ts`. It parses the AST to compile-in automatic memoization, eliminating the overhead of manual `useMemo` or `useCallback` for most components.
+- **Cache Components & Partial Prefetching**: `cacheComponents` and `partialPrefetching` are enabled in `next.config.ts`. Every route is prerendered; `app/sitemap.ts` uses `"use cache"` so it stays static despite its `new Date()` timestamp.
+- **Tailwind via Turbopack**: Tailwind CSS v4 is compiled by the `@tailwindcss/turbopack` loader configured in `next.config.ts` (there is no PostCSS config).
+- **Deferred Filtering**: `components/filter/IconBrowser.tsx` filters with `useDeferredValue`, so the search box updates immediately and the grid re-renders at lower priority. The icon list is sorted once at module load, `lib/filter-icons.ts` filters by search and category in a single pass, and off-screen cards use `content-visibility: auto`.
+- **UI Components**: The showcase is built from [shadcn/ui](https://ui.shadcn.com) primitives (Radix base) in `components/ui/`: a `NavigationMenu` top bar on tablet/desktop and a `Sheet` hamburger menu on mobile, plus `ToggleGroup`/`Select` for categories, `Item`, `Dialog`, `HoverCard`, `InputGroup`, `Empty` and `Spinner`. Icons come from [Hugeicons](https://hugeicons.com) (`@hugeicons/react` + `@hugeicons/core-free-icons`).
 
 ### 4. Minification Pipeline
 
@@ -181,7 +184,7 @@ Use this guide to confidently explain the project's engineering design and trade
 
 ### Q5: How is search and filtering optimized in the Next.js showcase UI?
 
-> **Answer:** In `hooks/useFilteredIcons.ts`, we decouple the direct search input state from the filtering logic by introducing a 200ms debounce (`useDebounce`). The filtered icons are computed using `useMemo` and cached until the debounced search text or category changes. In addition, the Next.js application has the experimental React Compiler enabled, which compiles automatic rendering memoization directly into the bundle, reducing manual boilerplate.
+> **Answer:** The search input stays urgent while the grid reads a `useDeferredValue` copy of the query, so React can interrupt grid renders to keep typing smooth, with no fixed debounce delay. Filtering is a pure, unit-tested function (`lib/filter-icons.ts`) that checks category and search in one pass over a list sorted once at module load. The React Compiler handles memoization, so there is no manual `useMemo`/`useCallback`.
 
 ### Q6: What is Tailwind CSS v4's configuration approach, and how is it used here?
 
@@ -213,9 +216,16 @@ pnpm lint:fix   # Run Oxlint and apply automated fixes
 pnpm fmt        # Format files with Oxfmt
 pnpm fmt:check  # Check file formatting with Oxfmt
 pnpm type-check # Run TypeScript type checking
-pnpm test       # Run unit tests with Vitest
+pnpm test       # Run unit tests with Vitest in watch mode
+pnpm test:run   # Run unit tests once
 pnpm minify     # Minify logos.css -> logos.min.css and ci.css -> ci.min.css
 ```
+
+### Agent Tooling
+
+- `AGENTS.md` / `CLAUDE.md` — instructions for coding agents (the Next.js blocks at the top are maintained by `next dev`).
+- `docs/` — local reference docs for shadcn components, Zustand and Zod.
+- `.agents/skills/` — installed agent skills (including `apple-design`, `ui-ux-pro-max`, `shadcn` and `vercel-react-best-practices`), pinned in `skills-lock.json`; `.claude/skills/` symlinks to them.
 
 ---
 

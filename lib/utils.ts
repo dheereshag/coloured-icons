@@ -25,7 +25,7 @@ export function ensureProtocol(url: string, protocol: "https" | "http" = "https"
 // Compute a good display size for an icon based on its classes and category
 export const computeIconSize = (icon: Icon): number => {
   const iconClass = icon.classes[0] ?? "";
-  const iconCategory = (icon.category || "").toLowerCase();
+  const iconCategory = icon.category.toLowerCase();
 
   if (iconClass.includes("horizontal") || iconClass.includes("wordmark")) return 5;
   if (iconClass.includes("vertical")) return 4;

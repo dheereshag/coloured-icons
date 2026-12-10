@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LinkIcon } from "lucide-react";
-import { SiGithub } from "@icons-pack/react-simple-icons";
+import { GithubIcon, Link01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CopyButton } from "@/components/CopyButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Snippet,
-  SnippetCopyButton,
-  SnippetHeader,
-  SnippetTabsContent,
-  SnippetTabsList,
-  SnippetTabsTrigger,
-} from "@/components/ui/kibo-ui/snippet";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { SITE } from "@/constants/site";
 import {
   CI_CSS_URL_LATEST,
@@ -23,40 +18,37 @@ import {
 import type { Icon as BaseIcon } from "@/interfaces";
 
 export const metadata: Metadata = {
-  title: `About · ${SITE.name}`,
+  title: "About",
   description:
     "Learn about Coloured Icons, a CDN-first icon library with simple <i> based usage and Font Awesome-like sizing.",
   alternates: { canonical: "/about" },
 };
 
-function CdnInclude({ text, url }: { text: string; url: string }) {
+function CdnInclude({ id, label, url }: { id: string; label: string; url: string }) {
   const link = `<link rel="stylesheet" href="${url}" />`;
 
   return (
-    <>
-      <p className="text-gray-600 my-4">{text}</p>
-      <Snippet value="cdn">
-        <SnippetHeader>
-          <SnippetTabsList>
-            <SnippetTabsTrigger value="cdn">
-              <LinkIcon size={14} />
-              <span>CDN Link</span>
-            </SnippetTabsTrigger>
-          </SnippetTabsList>
-          <SnippetCopyButton value={link} className="cursor-pointer" />
-        </SnippetHeader>
-        <SnippetTabsContent value="cdn">{link}</SnippetTabsContent>
-      </Snippet>
-    </>
+    <Field>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <InputGroup>
+        <InputGroupAddon>
+          <HugeiconsIcon icon={Link01Icon} strokeWidth={2} />
+        </InputGroupAddon>
+        <InputGroupInput id={id} readOnly value={link} className="font-mono text-xs sm:text-sm" />
+        <InputGroupAddon align="inline-end">
+          <CopyButton value={link} size="icon-xs" />
+        </InputGroupAddon>
+      </InputGroup>
+    </Field>
   );
 }
 
 function IconCard({ icon }: { icon: Pick<BaseIcon, "name" | "classes"> }) {
   return (
-    <Card className="flex flex-col items-center justify-center p-0 rounded-xl bg-white border border-gray-200 hover:border-purple-200 hover:shadow-md transition-all duration-200">
-      <CardContent className="flex flex-col items-center gap-3 p-6">
-        <i className={`ci ci-${icon.classes[0]} ci-3x text-gray-800`} />
-        <span className="text-sm font-medium text-gray-600">{icon.name}</span>
+    <Card className="py-6">
+      <CardContent className="flex flex-col items-center gap-3">
+        <i className={`ci ci-${icon.classes[0]} ci-3x`} aria-hidden />
+        <span className="text-sm font-medium text-muted-foreground">{icon.name}</span>
       </CardContent>
     </Card>
   );
@@ -70,9 +62,9 @@ function IconSection({
   icons: Array<Pick<BaseIcon, "name" | "classes">>;
 }) {
   return (
-    <section>
-      <h3 className="text-xl font-bold mb-4">{title}</h3>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+    <section className="flex flex-col gap-4">
+      <h3 className="text-xl font-bold tracking-tight">{title}</h3>
+      <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
         {icons.map((icon) => (
           <IconCard key={icon.name} icon={icon} />
         ))}
@@ -83,72 +75,62 @@ function IconSection({
 
 export default function About() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8 sm:py-14 lg:py-20">
-      {/* Hero */}
-      <div className="text-center space-y-8">
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+    <main className="mx-auto flex max-w-3xl flex-col gap-16 py-8 sm:py-14 lg:py-20">
+      <div className="flex flex-col gap-8 text-center">
+        <h1 className="mt-4 text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-6xl sm:tracking-tighter">
           About Coloured Icons
         </h1>
-        <p className="text-lg leading-8 text-gray-600 sm:text-xl/8">
+        <p className="text-lg leading-8 text-pretty text-muted-foreground sm:text-xl/8">
           A carefully curated collection of beautiful, customizable icons for your next project
         </p>
       </div>
 
-      <div className="mt-16 space-y-12">
-        {/* The Project */}
-        <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-gray-900">The Project</h2>
-          <p className="text-gray-600">
+      <div className="flex flex-col gap-12">
+        <section className="flex flex-col gap-6">
+          <h2 className="text-2xl font-semibold tracking-tight">The Project</h2>
+          <p className="text-muted-foreground">
             Coloured Icons is an open-source project designed to provide developers and designers
             with high-quality, customizable icons. Each icon is carefully crafted to maintain
             consistency while offering flexibility in color and style.
           </p>
         </section>
 
-        {/* Explore Icons */}
-        <section className="space-y-8">
-          <h2 className="text-2xl font-semibold text-gray-900">Explore Our Icon Collection</h2>
-          <div className="space-y-6">
+        <section className="flex flex-col gap-8">
+          <h2 className="text-2xl font-semibold tracking-tight">Explore Our Icon Collection</h2>
+          <div className="flex flex-col gap-6">
             <IconSection title="Tech Icons" icons={techIcons} />
             <IconSection title="Social Icons" icons={socialIcons} />
           </div>
         </section>
 
-        {/* Features */}
-        <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-gray-900">Features</h2>
-          <ul className="space-y-4 text-gray-600">
+        <section className="flex flex-col gap-6">
+          <h2 className="text-2xl font-semibold tracking-tight">Features</h2>
+          <ul className="flex list-disc flex-col gap-4 pl-5 text-muted-foreground marker:text-primary">
             {features.map((feature) => (
-              <li key={feature} className="flex gap-3">
-                <span className="text-purple-600">•</span>
-                <span>{feature}</span>
-              </li>
+              <li key={feature}>{feature}</li>
             ))}
           </ul>
         </section>
 
-        {/* Quick Start */}
-        <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-gray-900">Quick Start</h2>
-          <CdnInclude text="Include via CDN (another version):" url={CI_CSS_URL_VERSION} />
-          <CdnInclude text="Include via CDN (latest):" url={CI_CSS_URL_LATEST} />
+        <section className="flex flex-col gap-6">
+          <h2 className="text-2xl font-semibold tracking-tight">Quick Start</h2>
+          <CdnInclude
+            id="cdn-version"
+            label="Include via CDN (pinned version)"
+            url={CI_CSS_URL_VERSION}
+          />
+          <CdnInclude id="cdn-latest" label="Include via CDN (latest)" url={CI_CSS_URL_LATEST} />
         </section>
 
-        {/* Community */}
-        <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-gray-900">Join the Community</h2>
-          <p className="text-gray-600">
+        <section className="flex flex-col items-start gap-6">
+          <h2 className="text-2xl font-semibold tracking-tight">Join the Community</h2>
+          <p className="text-muted-foreground">
             Coloured Icons is built with and for the developer community. We welcome contributions,
             suggestions, and feedback to make this project even better.
           </p>
           <Button asChild>
-            <Link
-              href="https://github.com/dheereshag/coloured-icons"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2"
-            >
-              <SiGithub className="h-4 w-4" />
+            <Link href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">
+              <HugeiconsIcon icon={GithubIcon} strokeWidth={2} data-icon="inline-start" />
               View on GitHub
             </Link>
           </Button>

@@ -2,13 +2,11 @@ import { Plus_Jakarta_Sans, Pacifico } from "next/font/google";
 
 /**
  * Primary UI font — Plus Jakarta Sans
- * Modern geometric sans with excellent legibility at all weights (300–800).
- * Perfect for developer-tool UIs with a polished, contemporary feel.
+ * Variable font: one file covers every weight (200–800).
  */
 export const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 /**

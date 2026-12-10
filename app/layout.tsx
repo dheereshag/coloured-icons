@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SearchContextProvider } from "@/context/SearchContextProvider";
-import { plusJakartaSans } from "@/lib/fonts";
+import { Navbar } from "@/components/navbar/Navbar";
 import { SITE } from "@/constants/site";
-import { Navbar } from "@/components/navbar";
+import { plusJakartaSans } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -93,20 +92,18 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth overflow-y-scroll">
-      <body className={cn(plusJakartaSans.className, "px-8 antialiased")}>
+    <html lang="en" className="scroll-smooth overflow-y-scroll motion-reduce:scroll-auto">
+      <body className={cn(plusJakartaSans.className, "antialiased")}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <SearchContextProvider>
-          <div className="sticky top-0 z-40 -mx-8 px-8 bg-white/90 backdrop-blur-md border-b border-slate-100/80">
-            <div className="max-w-7xl mx-auto">
-              <Navbar />
-            </div>
+        <header className="sticky top-0 z-40 border-b bg-background/70 px-4 backdrop-blur-xl backdrop-saturate-150 reduce-transparency:bg-background sm:px-8">
+          <div className="mx-auto max-w-7xl">
+            <Navbar />
           </div>
-          {children}
-        </SearchContextProvider>
+        </header>
+        <div className="px-4 sm:px-8">{children}</div>
       </body>
     </html>
   );

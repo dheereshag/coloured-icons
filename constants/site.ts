@@ -5,10 +5,7 @@ export const SITE = {
   name: "Coloured Icons",
   description:
     "Coloured Icons is a fast, CDN-first library of brand, tech, and category icons you can use with a single <i> tag—no installs.",
-  // Prefer env, fallback to repo-friendly default and localhost in dev
-  url:
-    (typeof process !== "undefined" && process.env.NEXT_PUBLIC_SITE_URL) ||
-    "https://coloured-icons.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://coloured-icons.vercel.app",
   creator: "Dheeresh Agarwal",
   twitter: "@dheereshag",
   keywords: [

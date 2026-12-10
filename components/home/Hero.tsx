@@ -1,29 +1,29 @@
-import { Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { heroSubheading } from "@/constants";
+import { StarIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Button } from "@/components/ui/button";
+import { heroSubheading } from "@/constants/home";
+import { SITE } from "@/constants/site";
 
-export const Hero = () => (
-  <section className="mx-auto py-10 max-w-5xl sm:py-16 lg:py-24 text-center">
-    <h1 className="mt-4 text-4xl sm:text-6xl text-gray-900 font-bold tracking-tight leading-tight">
-      Zero downloads. Zero build steps.
-      <br />
-      <span className="bg-linear-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">
-        Just pure CDN magic.
-      </span>
-    </h1>
-    <p className="mt-6 text-pretty text-lg font-normal text-gray-500 sm:text-xl max-w-lg mx-auto leading-relaxed">
-      {heroSubheading}
-    </p>
-    <Button asChild variant="outline" className="rounded-full mt-6">
-      <Link
-        href="https://github.com/dheereshag/coloured-icons"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Star className="text-amber-500" fill="currentColor" />
-        Star us on GitHub
-      </Link>
-    </Button>
-  </section>
-);
+export function Hero() {
+  return (
+    <section className="mx-auto max-w-5xl py-10 text-center sm:py-16 lg:py-24">
+      <h1 className="mt-4 text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-6xl sm:tracking-tighter">
+        Zero downloads. Zero build steps.
+        <br />
+        <span className="bg-linear-to-r from-primary to-gradient-end bg-clip-text text-transparent">
+          Just pure CDN magic.
+        </span>
+      </h1>
+      <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+        {heroSubheading}
+      </p>
+      <Button asChild variant="outline" className="mt-6 rounded-full">
+        <Link href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">
+          <HugeiconsIcon icon={StarIcon} strokeWidth={2} data-icon="inline-start" />
+          Star us on GitHub
+        </Link>
+      </Button>
+    </section>
+  );
+}

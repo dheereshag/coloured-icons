@@ -1,17 +1,35 @@
 import Link from "next/link";
+import { FileNotFoundIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { Button } from "@/components/ui/button";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 
 export default function NotFound() {
   return (
-    <main className="flex flex-col items-center justify-center min-h-[60vh] gap-6 text-center px-4">
-      <h1 className="text-6xl font-bold text-gray-900">404</h1>
-      <p className="text-xl text-gray-600">Page not found</p>
-      <p className="text-gray-500 max-w-md">
-        The page you&apos;re looking for doesn&apos;t exist or has been moved.
-      </p>
-      <Button asChild>
-        <Link href="/">Go back home</Link>
-      </Button>
+    <main className="flex min-h-[60vh] items-center justify-center">
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <HugeiconsIcon icon={FileNotFoundIcon} strokeWidth={2} />
+          </EmptyMedia>
+          <EmptyTitle>Page not found</EmptyTitle>
+          <EmptyDescription>
+            The page you&apos;re looking for doesn&apos;t exist or has been moved.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button asChild>
+            <Link href="/">Back to icons</Link>
+          </Button>
+        </EmptyContent>
+      </Empty>
     </main>
   );
 }

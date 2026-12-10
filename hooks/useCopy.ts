@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const useCopy = () => {
   const [copied, setCopied] = useState(false);
@@ -6,13 +6,11 @@ const useCopy = () => {
 
   useEffect(() => {
     return () => {
-      if (timeoutRef.current) {
-        window.clearTimeout(timeoutRef.current);
-      }
+      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
     };
   }, []);
 
-  const handleCopy = useCallback(async (text: string) => {
+  const handleCopy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -21,7 +19,7 @@ const useCopy = () => {
     } catch (err) {
       console.error("Failed to copy to clipboard:", err);
     }
-  }, []);
+  };
 
   return { copied, handleCopy };
 };
