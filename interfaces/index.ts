@@ -4,7 +4,8 @@ export interface Icon {
   name: string;
   category: string;
   classes: string[];
-  url: string;
+  aliases?: string[];
+  url?: string;
 }
 
 export interface Category {

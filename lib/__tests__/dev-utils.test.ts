@@ -1,4 +1,4 @@
-import { Icon } from "@/interfaces";
+import type { Icon } from "@/interfaces";
 import { isDevelopmentMode, limitIconsInDev } from "@/lib/dev-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -31,8 +31,8 @@ describe("limitIconsInDev", () => {
   });
 
   it("should default to a limit of 10 if unspecified", () => {
-    const limited = limitIconsInDev(sampleIcons);
-    expect(limited).toHaveLength(5);
+    const bears = Array.from({ length: 11 }, () => sampleIcons[0]);
+    expect(limitIconsInDev(bears)).toHaveLength(10);
   });
 });
 

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 import { Navbar } from "@/components/navbar/Navbar";
 import { SITE } from "@/constants/site";
@@ -17,9 +18,6 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.creator }],
   creator: SITE.creator,
   publisher: SITE.creator,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: SITE.name,
     description: SITE.description,
@@ -27,14 +25,6 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: "/og",
-        width: 1200,
-        height: 630,
-        alt: `${SITE.name} – ${SITE.description}`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -42,7 +32,6 @@ export const metadata: Metadata = {
     creator: SITE.twitter,
     title: SITE.name,
     description: SITE.description,
-    images: ["/og"],
   },
   appleWebApp: {
     title: SITE.name,
@@ -60,11 +49,7 @@ export const metadata: Metadata = {
   },
   category: "technology",
   robots: {
-    index: true,
-    follow: true,
     googleBot: {
-      index: true,
-      follow: true,
       noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
@@ -92,18 +77,29 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth overflow-y-scroll motion-reduce:scroll-auto">
+    <html
+      lang="en"
+      className="scroll-smooth scroll-pt-20 [scrollbar-gutter:stable] motion-reduce:scroll-auto"
+    >
       <body className={cn(plusJakartaSans.className, "antialiased")}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:ring-2 focus:ring-ring"
+        >
+          Skip to content
+        </a>
         <header className="sticky top-0 z-40 border-b bg-background/70 px-4 backdrop-blur-xl backdrop-saturate-150 reduce-transparency:bg-background sm:px-8">
           <div className="mx-auto max-w-7xl">
             <Navbar />
           </div>
         </header>
-        <div className="px-4 sm:px-8">{children}</div>
+        <div id="main-content" tabIndex={-1} className="px-4 outline-none sm:px-8">
+          <NuqsAdapter>{children}</NuqsAdapter>
+        </div>
       </body>
     </html>
   );

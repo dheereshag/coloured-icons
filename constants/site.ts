@@ -23,5 +23,3 @@ export const SITE = {
   themeColor: "#111827", // gray-900
   repoUrl: "https://github.com/dheereshag/coloured-icons",
 } as const;
-
-export type SiteConfig = typeof SITE;

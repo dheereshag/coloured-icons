@@ -23,7 +23,7 @@ export function CategoryList({ categories, value, onValueChange }: CategoryListP
         <ToggleGroupItem
           key={category.name}
           value={category.name}
-          className="justify-start transition-[color,background-color,scale] active:scale-[0.97] motion-reduce:active:scale-100"
+          className="justify-start transition-[color,background-color,scale] focus-visible:ring-inset active:scale-[0.97] motion-reduce:active:scale-100"
         >
           <HugeiconsIcon icon={category.icon} strokeWidth={2} />
           {category.name}

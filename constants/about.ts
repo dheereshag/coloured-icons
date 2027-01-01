@@ -4,7 +4,7 @@ const CI_CSS_URL_LATEST =
   "https://cdn.jsdelivr.net/gh/dheereshag/coloured-icons@master/app/ci.min.css";
 
 const features = [
-  "Over 300+ professionally designed icons",
+  "700+ professionally designed icons",
   "Multiple variations for popular brands and logos",
   "Easy implementation with simple HTML/CSS classes",
   "Regular updates and new icon additions",

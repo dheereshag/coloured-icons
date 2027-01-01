@@ -44,64 +44,22 @@ describe("ensureProtocol", () => {
 
 describe("computeIconSize", () => {
   it("should return 5 for horizontal or wordmark icons", () => {
-    expect(
-      computeIconSize({
-        name: "Test",
-        category: "technology",
-        classes: ["ci-test-horizontal"],
-        url: "test.com",
-      }),
-    ).toBe(5);
+    expect(computeIconSize("ci-test-horizontal", "technology")).toBe(5);
 
-    expect(
-      computeIconSize({
-        name: "Test",
-        category: "technology",
-        classes: ["ci-test-wordmark"],
-        url: "test.com",
-      }),
-    ).toBe(5);
+    expect(computeIconSize("ci-test-wordmark", "technology")).toBe(5);
   });
 
   it("should return 4 for vertical icons", () => {
-    expect(
-      computeIconSize({
-        name: "Test",
-        category: "technology",
-        classes: ["ci-test-vertical"],
-        url: "test.com",
-      }),
-    ).toBe(4);
+    expect(computeIconSize("ci-test-vertical", "technology")).toBe(4);
   });
 
   it("should return 3 for animals category icons", () => {
-    expect(
-      computeIconSize({
-        name: "Bear",
-        category: "animals",
-        classes: ["ci-bear"],
-        url: "bear.com",
-      }),
-    ).toBe(3);
+    expect(computeIconSize("ci-bear", "animals")).toBe(3);
 
-    expect(
-      computeIconSize({
-        name: "Cow",
-        category: "ANIMALS",
-        classes: ["ci-cow"],
-        url: "cow.com",
-      }),
-    ).toBe(3);
+    expect(computeIconSize("ci-cow", "ANIMALS")).toBe(3);
   });
 
   it("should return 2 by default", () => {
-    expect(
-      computeIconSize({
-        name: "React",
-        category: "technology",
-        classes: ["ci-react"],
-        url: "react.dev",
-      }),
-    ).toBe(2);
+    expect(computeIconSize("ci-react", "technology")).toBe(2);
   });
 });

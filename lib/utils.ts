@@ -1,13 +1,4 @@
-import { Icon } from "@/interfaces";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-/**
- * Merge Tailwind and conditional class names.
- */
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+export { cn } from "cn";
 
 /**
  * Ensure a URL string has a protocol. Defaults to https.
@@ -22,13 +13,10 @@ export function ensureProtocol(url: string, protocol: "https" | "http" = "https"
   return `${protocol}://${trimmed}`;
 }
 
-// Compute a good display size for an icon based on its classes and category
-export const computeIconSize = (icon: Icon): number => {
-  const iconClass = icon.classes[0] ?? "";
-  const iconCategory = icon.category.toLowerCase();
-
+// Compute a good display size for an icon class based on its layout and category
+export const computeIconSize = (iconClass: string, category: string): number => {
   if (iconClass.includes("horizontal") || iconClass.includes("wordmark")) return 5;
   if (iconClass.includes("vertical")) return 4;
-  if (iconCategory === "animals") return 3;
+  if (category.toLowerCase() === "animals") return 3;
   return 2;
 };

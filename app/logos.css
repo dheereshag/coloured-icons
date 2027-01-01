@@ -1996,6 +1996,11 @@
   content: url("../public/logos/technology/bing/bing.svg");
 }
 
+.ci-biome-horizontal-light,
+.ci-biome-inline-light {
+  content: url("../public/logos/technology/biome/biome-horizontal-light.svg");
+}
+
 .ci-biome,
 .ci-biome-dark,
 .ci-biome-light {
@@ -2118,13 +2123,19 @@
 
 .ci-bulma,
 .ci-bulma-dark,
-.ci-bulma-light {
+.ci-bulma-light,
+.ci-bulmaui,
+.ci-bulmaui-dark,
+.ci-bulmaui-light {
   content: url("../public/logos/technology/bulma/bulma.svg");
 }
 
 .ci-bun,
 .ci-bun-dark,
-.ci-bun-light {
+.ci-bun-light,
+.ci-bunjs,
+.ci-bunjs-dark,
+.ci-bunjs-light {
   content: url("../public/logos/technology/bun/bun.svg");
 }
 
@@ -2202,13 +2213,22 @@
 .ci-cassandra-stacked-light,
 .ci-cassandra-vertical,
 .ci-cassandra-vertical-dark,
-.ci-cassandra-vertical-light {
+.ci-cassandra-vertical-light,
+.ci-cassandradb-stacked,
+.ci-cassandradb-stacked-dark,
+.ci-cassandradb-stacked-light,
+.ci-cassandradb-vertical,
+.ci-cassandradb-vertical-dark,
+.ci-cassandradb-vertical-light {
   content: url("../public/logos/technology/cassandra/cassandra-vertical.svg");
 }
 
 .ci-cassandra,
 .ci-cassandra-dark,
-.ci-cassandra-light {
+.ci-cassandra-light,
+.ci-cassandradb,
+.ci-cassandradb-dark,
+.ci-cassandradb-light {
   content: url("../public/logos/technology/cassandra/cassandra.svg");
 }
 
@@ -2343,16 +2363,16 @@
 .ci-clerk--darkhorizontal-light,
 .ci-clerk--darkinline,
 .ci-clerk--darkinline-dark,
-.ci-clerk--darkinline-light {
-  content: url("../public/logos/technology/clerk/clerk-horizontal-dark.svg");
+.ci-clerk--darkinline-light,
+.ci-clerk-horizontal-light,
+.ci-clerk-inline-light {
+  content: url("../public/logos/technology/clerk/clerk-horizontal-light.svg");
 }
 
 .ci-clerk-horizontal,
 .ci-clerk-horizontal-dark,
-.ci-clerk-horizontal-light,
 .ci-clerk-inline,
-.ci-clerk-inline-dark,
-.ci-clerk-inline-light {
+.ci-clerk-inline-dark {
   content: url("../public/logos/technology/clerk/clerk-horizontal.svg");
 }
 
@@ -2722,6 +2742,9 @@
   content: url("../public/logos/technology/couchdb/couchdb.svg");
 }
 
+.ci-cplusplus,
+.ci-cplusplus-dark,
+.ci-cplusplus-light,
 .ci-cpp,
 .ci-cpp-dark,
 .ci-cpp-light {
@@ -3381,7 +3404,13 @@
 .ci-erlang-2stacked-light,
 .ci-erlang-2vertical,
 .ci-erlang-2vertical-dark,
-.ci-erlang-2vertical-light {
+.ci-erlang-2vertical-light,
+.ci-erlang-stacked2,
+.ci-erlang-stacked2-dark,
+.ci-erlang-stacked2-light,
+.ci-erlang-vertical2,
+.ci-erlang-vertical2-dark,
+.ci-erlang-vertical2-light {
   content: url("../public/logos/technology/erlang/erlang-vertical2.svg");
 }
 
@@ -3414,7 +3443,10 @@
 
 .ci-eth,
 .ci-eth-dark,
-.ci-eth-light {
+.ci-eth-light,
+.ci-ethereum,
+.ci-ethereum-dark,
+.ci-ethereum-light {
   content: url("../public/logos/technology/eth/eth.svg");
 }
 
@@ -4079,6 +4111,13 @@
 .ci-graphql-dark,
 .ci-graphql-light {
   content: url("../public/logos/technology/graphql/graphql.svg");
+}
+
+.ci-gridsome-horizontal-light,
+.ci-gridsome-inline-light,
+.ci-gridsomejs-horizontal-light,
+.ci-gridsomejs-inline-light {
+  content: url("../public/logos/technology/gridsomejs/gridsomejs-horizontal-light.svg");
 }
 
 .ci-gridsome,
@@ -5245,6 +5284,9 @@
 .ci-maria-mariadb2,
 .ci-maria-mariadb2-dark,
 .ci-maria-mariadb2-light,
+.ci-maria2,
+.ci-maria2-dark,
+.ci-maria2-light,
 .ci-mariadb2,
 .ci-mariadb2-dark,
 .ci-mariadb2-light {
@@ -5551,6 +5593,12 @@
 .ci-mongo-mongodb2-inline,
 .ci-mongo-mongodb2-inline-dark,
 .ci-mongo-mongodb2-inline-light,
+.ci-mongo2-horizontal,
+.ci-mongo2-horizontal-dark,
+.ci-mongo2-horizontal-light,
+.ci-mongo2-inline,
+.ci-mongo2-inline-dark,
+.ci-mongo2-inline-light,
 .ci-mongodb2-horizontal,
 .ci-mongodb2-horizontal-dark,
 .ci-mongodb2-horizontal-light,
@@ -5563,6 +5611,9 @@
 .ci-mongo-mongodb2,
 .ci-mongo-mongodb2-dark,
 .ci-mongo-mongodb2-light,
+.ci-mongo2,
+.ci-mongo2-dark,
+.ci-mongo2-light,
 .ci-mongodb2,
 .ci-mongodb2-dark,
 .ci-mongodb2-light {
@@ -8987,6 +9038,11 @@
 .ci-yunohost-dark,
 .ci-yunohost-light {
   content: url("../public/logos/technology/yunohost/yunohost.svg");
+}
+
+.ci-zend-horizontal-light,
+.ci-zend-inline-light {
+  content: url("../public/logos/technology/zend/zend-horizontal-light.svg");
 }
 
 .ci-zend-stacked,

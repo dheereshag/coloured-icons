@@ -11,13 +11,15 @@ import { MobileMenu } from "./MobileMenu";
 
 export function Navbar() {
   const handleSearchClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Let the browser open a new tab or window.
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     // On the home page, jump to the search box; elsewhere, navigate home and focus it on arrival.
     if (focusSearch()) e.preventDefault();
     else requestSearchFocus();
   };
 
   return (
-    <nav className="relative flex h-16 items-center justify-between gap-4" aria-label="Global">
+    <div className="relative flex h-16 items-center justify-between gap-4">
       <div className="flex items-center gap-2 md:gap-4">
         <MobileMenu />
         <Logo className="lg:text-3xl" />
@@ -36,6 +38,6 @@ export function Navbar() {
           <span className="sr-only">Search icons</span>
         </Link>
       </Button>
-    </nav>
+    </div>
   );
 }

@@ -6,12 +6,15 @@ export function sortIconsByName(icons: Icon[]): Icon[] {
   return icons.toSorted((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 }
 
+/** Lowercase and drop spaces, dots and hyphens, so "Next.js" matches "nextjs". */
+const normalize = (text: string) => text.toLowerCase().replace(/[\s.-]/g, "");
+
 /**
- * Filter icons by a free-text search (name, url, category, class names) and a category name,
- * in a single pass.
+ * Filter icons by a free-text search (name, url, category, class names and aliases) and a
+ * category name, in a single pass.
  */
 export function filterIcons(icons: Icon[], search: string, category: string): Icon[] {
-  const query = search.trim().toLowerCase();
+  const query = normalize(search);
   const categoryName = category.toLowerCase();
   const allCategories = category === ALL_CATEGORY;
 
@@ -20,11 +23,12 @@ export function filterIcons(icons: Icon[], search: string, category: string): Ic
   return icons.filter((icon) => {
     if (!allCategories && icon.category.toLowerCase() !== categoryName) return false;
     if (!query) return true;
-    return (
-      icon.name.toLowerCase().includes(query) ||
-      icon.url.toLowerCase().includes(query) ||
-      icon.category.toLowerCase().includes(query) ||
-      icon.classes.some((cls) => cls.toLowerCase().includes(query))
-    );
+    return [
+      icon.name,
+      icon.url ?? "",
+      icon.category,
+      ...icon.classes,
+      ...(icon.aliases ?? []),
+    ].some((text) => normalize(text).includes(query));
   });
 }

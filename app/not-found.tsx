@@ -19,7 +19,9 @@ export default function NotFound() {
           <EmptyMedia variant="icon">
             <HugeiconsIcon icon={FileNotFoundIcon} strokeWidth={2} />
           </EmptyMedia>
-          <EmptyTitle>Page not found</EmptyTitle>
+          <EmptyTitle>
+            <h1>Page not found</h1>
+          </EmptyTitle>
           <EmptyDescription>
             The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </EmptyDescription>

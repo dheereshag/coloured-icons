@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { SearchRemoveIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { IconModal } from "@/components/modal/Modal";
@@ -19,7 +19,14 @@ export function IconList({ icons }: { icons: Icon[] }) {
   // Separate from selectedIcon so the dialog stays mounted for its exit animation.
   const [open, setOpen] = useState(false);
 
-  const handleSelect = (icon: Icon) => {
+  // The dialog has no trigger element, so remember the card to return focus to.
+  const cardRef = useRef<HTMLButtonElement>(null);
+
+  // Visited routes stay mounted but hidden (cacheComponents), so close the dialog when leaving.
+  useLayoutEffect(() => () => setOpen(false), []);
+
+  const handleSelect = (icon: Icon, card: HTMLButtonElement) => {
+    cardRef.current = card;
     setSelectedIcon(icon);
     setOpen(true);
   };
@@ -52,7 +59,17 @@ export function IconList({ icons }: { icons: Icon[] }) {
         ))}
       </ul>
 
-      {selectedIcon ? <IconModal icon={selectedIcon} open={open} onOpenChange={setOpen} /> : null}
+      {selectedIcon ? (
+        <IconModal
+          icon={selectedIcon}
+          open={open}
+          onOpenChange={setOpen}
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            cardRef.current?.focus({ preventScroll: true });
+          }}
+        />
+      ) : null}
     </>
   );
 }

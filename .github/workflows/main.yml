@@ -31,6 +31,9 @@ jobs:
       - name: Minify CSS
         run: pnpm run minify
 
+      - name: Run checks
+        run: pnpm type-check && pnpm lint && pnpm test:run
+
       - name: Check for changes
         id: git-check
         run: |

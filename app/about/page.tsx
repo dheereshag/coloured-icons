@@ -15,13 +15,33 @@ import {
   socialIcons,
   techIcons,
 } from "@/constants/about";
-import type { Icon as BaseIcon } from "@/interfaces";
+import type { Icon } from "@/interfaces";
+
+const title = "About";
+const description =
+  "Learn about Coloured Icons, a CDN-first icon library with simple <i> based usage and Font Awesome-like sizing.";
 
 export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Learn about Coloured Icons, a CDN-first icon library with simple <i> based usage and Font Awesome-like sizing.",
-  alternates: { canonical: "/about" },
+  title,
+  description,
+  // Setting these replaces the layout's values, including the generated image.
+  openGraph: {
+    title: `${title} · ${SITE.name}`,
+    description,
+    url: "/about",
+    siteName: SITE.name,
+    type: "website",
+    locale: "en_US",
+    images: "/opengraph-image",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: SITE.twitter,
+    creator: SITE.twitter,
+    title: `${title} · ${SITE.name}`,
+    description,
+    images: "/opengraph-image",
+  },
 };
 
 function CdnInclude({ id, label, url }: { id: string; label: string; url: string }) {
@@ -36,14 +56,14 @@ function CdnInclude({ id, label, url }: { id: string; label: string; url: string
         </InputGroupAddon>
         <InputGroupInput id={id} readOnly value={link} className="font-mono text-xs sm:text-sm" />
         <InputGroupAddon align="inline-end">
-          <CopyButton value={link} size="icon-xs" />
+          <CopyButton value={link} label={`Copy ${label} tag`} size="icon-xs" />
         </InputGroupAddon>
       </InputGroup>
     </Field>
   );
 }
 
-function IconCard({ icon }: { icon: Pick<BaseIcon, "name" | "classes"> }) {
+function IconCard({ icon }: { icon: Pick<Icon, "name" | "classes"> }) {
   return (
     <Card className="py-6">
       <CardContent className="flex flex-col items-center gap-3">
@@ -59,7 +79,7 @@ function IconSection({
   icons,
 }: {
   title: string;
-  icons: Array<Pick<BaseIcon, "name" | "classes">>;
+  icons: Array<Pick<Icon, "name" | "classes">>;
 }) {
   return (
     <section className="flex flex-col gap-4">
@@ -112,7 +132,7 @@ export default function About() {
           </ul>
         </section>
 
-        <section className="flex flex-col gap-6">
+        <section id="quick-start" className="flex scroll-mt-4 flex-col gap-6">
           <h2 className="text-2xl font-semibold tracking-tight">Quick Start</h2>
           <CdnInclude
             id="cdn-version"

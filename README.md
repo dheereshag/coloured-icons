@@ -141,21 +141,22 @@ Instead of bundling SVGs directly into Javascript bundles (which bloats bundle s
 
 ### 2. Development Mode Render Capping (`limitIconsInDev`)
 
-Rendering thousands of SVGs in a local development environment causes massive Hot Module Replacement (HMR) lags and React reconciliation bottlenecks.
+Rendering 700+ SVGs in a local development environment causes massive Hot Module Replacement (HMR) lags and React reconciliation bottlenecks.
 
-- **Solution**: In `lib/dev-utils.ts`, we check if `NODE_ENV === 'development'`. If true, the `limitIconsInDev` utility limits the showcase catalog to **10 icons per category**. This keeps local hot reloads under **50ms**.
+- **Solution**: In `lib/dev-utils.ts`, we check if `NODE_ENV === 'development'`. If true, the `limitIconsInDev` utility limits the showcase catalog to **10 icons per category**.
 
 ### 3. Next.js & React 19 Compiler
 
 - **React Compiler**: Enabled via `reactCompiler: true` in `next.config.ts`. It parses the AST to compile-in automatic memoization, eliminating the overhead of manual `useMemo` or `useCallback` for most components.
 - **Cache Components & Partial Prefetching**: `cacheComponents` and `partialPrefetching` are enabled in `next.config.ts`. Every route is prerendered; `app/sitemap.ts` uses `"use cache"` so it stays static despite its `new Date()` timestamp.
 - **Tailwind via Turbopack**: Tailwind CSS v4 is compiled by the `@tailwindcss/turbopack` loader configured in `next.config.ts` (there is no PostCSS config).
+- **Shareable Filters**: The search and category live in the URL (`?q=react&category=Technology`) through [nuqs](https://nuqs.dev). `app/page.tsx` prerenders the unfiltered list as the `Suspense` fallback.
 - **Deferred Filtering**: `components/filter/IconBrowser.tsx` filters with `useDeferredValue`, so the search box updates immediately and the grid re-renders at lower priority. The icon list is sorted once at module load, `lib/filter-icons.ts` filters by search and category in a single pass, and off-screen cards use `content-visibility: auto`.
 - **UI Components**: The showcase is built from [shadcn/ui](https://ui.shadcn.com) primitives (Radix base) in `components/ui/`: a `NavigationMenu` top bar on tablet/desktop and a `Sheet` hamburger menu on mobile, plus `ToggleGroup`/`Select` for categories, `Item`, `Dialog`, `HoverCard`, `InputGroup`, `Empty` and `Spinner`. Icons come from [Hugeicons](https://hugeicons.com) (`@hugeicons/react` + `@hugeicons/core-free-icons`).
 
 ### 4. Minification Pipeline
 
-The `pnpm minify` command uses `clean-css-cli` to compress the generated `logos.css` and the base `ci.css` utility stylesheet. This reduces the network transit size of the CDN library by over **70%**.
+The `pnpm minify` command uses `clean-css-cli` to compress the generated `logos.css` and the base `ci.css` utility stylesheet. `ci.min.css` inlines `logos.css`, so CDN users load a single file.
 
 ---
 
@@ -174,9 +175,9 @@ Use this guide to confidently explain the project's engineering design and trade
 > 1. **WebFonts vs. CSS URLs**: Custom WebFonts require loading the _entire_ font file (containing hundreds of glyphs) before a single icon can render, which harms the Largest Contentful Paint (LCP) metric. CSS URLs load assets lazily, fetching only the specific SVG files parsed in the current viewport.
 > 2. **Inline SVGs vs. CSS URLs**: Inline SVGs inflate the HTML/JS document bundle size and prevent browser caching. Utilizing `content: url(...)` allows the browser to cache each SVG asset independently.
 
-### Q3: How did you optimize the local development environment for hot reloading (HMR) with thousands of assets?
+### Q3: How did you optimize the local development environment for hot reloading (HMR) with hundreds of assets?
 
-> **Answer:** Under `lib/dev-utils.ts`, we created a utility called `limitIconsInDev`. It intercepts the icon array in development mode (`process.env.NODE_ENV === "development"`) and slices the catalog to a maximum of 10 icons per category. This reduces the DOM element count from thousands to less than a hundred, accelerating Next.js HMR recompilation and browser paint times during local iteration.
+> **Answer:** Under `lib/dev-utils.ts`, we created a utility called `limitIconsInDev`. It intercepts the icon array in development mode (`process.env.NODE_ENV === "development"`) and slices the catalog to a maximum of 10 icons per category. This reduces the DOM element count from 700+ cards to at most 10 per category, accelerating Next.js HMR recompilation and browser paint times during local iteration.
 
 ### Q4: Explain the dynamic generation script (`listFolders.js`) and how it handles variants.
 
@@ -188,7 +189,7 @@ Use this guide to confidently explain the project's engineering design and trade
 
 ### Q6: What is Tailwind CSS v4's configuration approach, and how is it used here?
 
-> **Answer:** Tailwind CSS v4 shifts from a JS-based configuration (`tailwind.config.js`) to a CSS-first design system using CSS variables and the `@theme` directive. In this project, we define customized values (such as typography scales and sizing limits) within `@theme` inside `app/globals.css`, and load our custom `ci.css` styles directly into Tailwind's utility layer via `@import "./ci.css" layer(utilities);`.
+> **Answer:** Tailwind CSS v4 shifts from a JS-based configuration (`tailwind.config.js`) to a CSS-first design system using CSS variables and the `@theme` directive. In this project, we define customized values (such as colors and radii) within `@theme inline` inside `app/globals.css`, and load our custom `ci.css` styles directly into Tailwind's utility layer via `@import "./ci.css" layer(utilities);`.
 
 ---
 
@@ -203,7 +204,7 @@ Use this guide to confidently explain the project's engineering design and trade
    - `<name>-horizontal.svg` — Wordmark + icon side-by-side
    - `<name>-vertical.svg` — Wordmark above/below the icon (or `-stacked`)
    - `<name>-wordmark.svg` — Text-only brand name
-3. Add aliases in `constants/logoAliases.js` and display names/URL overrides in `constants/logoMeta.js` if necessary.
+3. Add aliases in `constants/logoAliases.js` and the display name and official website in `constants/logoMeta.js`. Both are keyed by folder name; a logo without a `url` shows no website link.
 4. Run `pnpm dev` or `pnpm build` — the scripts will compile and build the configuration automatically.
 
 ### Developer Commands

@@ -1,29 +1,13 @@
 @import "tailwindcss";
-/*
-  ---break---
-*/
-@plugin 'tailwindcss-animate';
-/*
-  ---break---
-*/
+/* Docs and agent skills mention many classes the site never uses. */
+@source not "../docs";
+@source not "../.agents";
+@source not "../.claude";
+@import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
 @custom-variant reduce-transparency (@media (prefers-reduced-transparency: reduce));
 
 @import "./ci.css" layer(utilities);
-
-@theme {
-  --text-2xs: 0.625rem;
-  --text-2xs--line-height: 0.75rem;
-
-  --max-height-104: 26rem;
-  --max-height-112: 28rem;
-  --max-height-120: 30rem;
-  --max-height-128: 32rem;
-  --max-height-136: 34rem;
-  --max-height-144: 36rem;
-  --max-height-152: 38rem;
-  --max-height-160: 40rem;
-}
 
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
@@ -46,7 +30,6 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
-    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
   /* Webkit browsers */
   ::-webkit-scrollbar {
@@ -74,10 +57,6 @@
   }
 }
 
-/*
-  ---break---
-*/
-
 :root {
   --background: hsl(0 0% 100%);
   --foreground: hsl(0 0% 3.9%);
@@ -91,7 +70,7 @@
   --secondary: hsl(262 30% 96%);
   --secondary-foreground: hsl(262 30% 30%);
   --muted: hsl(0 0% 96.1%);
-  --muted-foreground: hsl(0 0% 45.1%);
+  --muted-foreground: hsl(0 0% 43%);
   --accent: hsl(262 30% 96%);
   --accent-foreground: hsl(262 30% 30%);
   --destructive: hsl(0 84.2% 60.2%);
@@ -106,10 +85,6 @@
   --chart-5: hsl(27 87% 67%);
   --radius: 0.6rem;
 }
-
-/*
-  ---break---
-*/
 
 .dark {
   --background: hsl(0 0% 3.9%);
@@ -137,10 +112,6 @@
   --chart-4: hsl(280 65% 60%);
   --chart-5: hsl(340 75% 55%);
 }
-
-/*
-  ---break---
-*/
 
 @theme inline {
   --color-background: var(--background);
@@ -174,10 +145,6 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/*
-  ---break---
-*/
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -196,4 +163,15 @@ input[type="search"]::-webkit-search-decoration {
 
 input[type="search"]::-ms-clear {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    /* Not zero, so components waiting for animationend still get it. */
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

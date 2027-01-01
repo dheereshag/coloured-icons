@@ -1,4 +1,4 @@
-import { Icon } from "@/interfaces";
+import type { Icon } from "@/interfaces";
 
 /** Keep the first `limit` icons of each category, to speed up local development. */
 const limitIconsInDev = (icons: Icon[], limit = 10): Icon[] => {

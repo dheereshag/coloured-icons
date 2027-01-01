@@ -41,7 +41,6 @@ export function SearchBox({ value, onValueChange }: SearchBoxProps) {
         aria-label="Search icons"
         value={value}
         onChange={(e) => onValueChange(e.target.value)}
-        className="[&::-webkit-search-cancel-button]:appearance-none"
       />
       <InputGroupAddon>
         <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />
@@ -52,7 +51,7 @@ export function SearchBox({ value, onValueChange }: SearchBoxProps) {
             <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
           </InputGroupButton>
         ) : (
-          <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
+          <Kbd className="hidden sm:inline-flex">Ctrl/⌘ K</Kbd>
         )}
       </InputGroupAddon>
     </InputGroup>

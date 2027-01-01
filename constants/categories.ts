@@ -16,9 +16,10 @@ import {
   TShirtIcon,
 } from "@hugeicons/core-free-icons";
 import type { Category } from "@/interfaces";
+import { ALL_CATEGORY } from "@/lib/filter-icons";
 
 const categories: Category[] = [
-  { name: "All", icon: GridViewIcon },
+  { name: ALL_CATEGORY, icon: GridViewIcon },
   { name: "Art and Music", icon: PaintBoardIcon },
   { name: "Automobile", icon: Car01Icon },
   { name: "Clothing and Apparel", icon: TShirtIcon },
