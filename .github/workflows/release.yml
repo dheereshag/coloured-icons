@@ -28,6 +28,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check for new commits
+        run: |
+          tag=$(git tag --points-at HEAD)
+          if [ -n "$tag" ]; then
+            echo "::error::Nothing to release: no new commits since $tag"
+            exit 1
+          fi
+
       - name: Install pnpm
         uses: pnpm/action-setup@v6
 
