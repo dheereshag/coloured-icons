@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version part to increase"
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "latest"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Regenerate files
+        run: node scripts/listFolders.js && pnpm run minify
+
+      - name: Update version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          previous=$(git tag --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
+          IFS=. read -r major minor patch <<< "$previous"
+          case "$BUMP" in
+            major) next="$((major + 1)).0.0" ;;
+            minor) next="$major.$((minor + 1)).0" ;;
+            patch) next="$major.$minor.$((patch + 1))" ;;
+          esac
+          for file in README.md constants/about.ts; do
+            sed -i -E "s#(coloured-icons@)[0-9]+\.[0-9]+\.[0-9]+/#\1$next/#g" "$file"
+            grep -q "coloured-icons@$next/" "$file"
+          done
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Run checks
+        run: pnpm type-check && pnpm lint && pnpm test:run
+
+      - name: Commit, tag and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ steps.version.outputs.previous }}
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          git config --local user.email "da11@iitbbs.ac.in"
+          git config --local user.name "dheereshag"
+          git commit -am "chore: release $NEXT"
+          git tag "$NEXT"
+          git push --atomic origin HEAD:master "refs/tags/$NEXT"
+          gh release create "$NEXT" --verify-tag --title "$NEXT" --generate-notes --notes-start-tag "$PREVIOUS"
