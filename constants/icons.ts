@@ -4405,6 +4405,12 @@ const icons: Icon[] = [
     url: "ziglang.org",
   },
   {
+    name: "Zipline",
+    category: "technology",
+    classes: ["zipline"],
+    url: "zipline.fast",
+  },
+  {
     name: "Zod",
     category: "technology",
     classes: ["zod"],

@@ -9078,6 +9078,12 @@
   content: url("../public/logos/technology/zig/zig.svg");
 }
 
+.ci-zipline,
+.ci-zipline-dark,
+.ci-zipline-light {
+  content: url("../public/logos/technology/zipline/zipline.svg");
+}
+
 .ci-zod,
 .ci-zod-dark,
 .ci-zod-light {
