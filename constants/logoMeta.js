@@ -679,6 +679,7 @@ const logoMeta = {
   zara: { url: "zara.com" },
   zend: { url: "framework.zend.com" },
   zig: { url: "ziglang.org" },
+  zipline: { url: "zipline.fast" },
   zod: { url: "zod.dev" },
 };
 
