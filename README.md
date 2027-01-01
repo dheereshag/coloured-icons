@@ -45,7 +45,7 @@ To use the Coloured Icons library, simply add one of the following CDN links to 
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/dheereshag/coloured-icons@1.9.8/app/ci.min.css"
+  href="https://cdn.jsdelivr.net/gh/dheereshag/coloured-icons@1.9.9/app/ci.min.css"
 />
 ```
 
